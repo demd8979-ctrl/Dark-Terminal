@@ -1,0 +1,6 @@
+{
+  "name": "Dark Terminal",
+  "description": "Learn Termux, Linux, and ethical cybersecurity fundamentals with offline tutorials, tool references, downloads, and an admin analytics studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

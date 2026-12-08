@@ -1,0 +1,248 @@
+# DARK TERMINAL — MASTER APP DEVELOPMENT PROMPT
+
+> **Purpose:** Build a complete, production-minded Android app named **Dark Terminal — Learn • Code • Hack • Secure**, matching the supplied reference screenshots and consolidated UI board. This is an implementation brief, not a request for a static mockup. All visible controls must have real, testable behavior.
+
+## 1. Role and delivery goal
+
+Act as a senior Android product designer, Kotlin engineer, UX engineer, backend engineer, QA engineer, and application-security reviewer. Inspect every attached Dark Terminal reference screenshot and the consolidated UI board before coding. Treat the screenshots as the primary visual reference for the visual language and page composition; use the UI board as the cross-screen consistency guide.
+
+Build a complete Android application that can be opened, navigated, tested, and built into an APK. Do not stop after generating Figma-like screens, a clickable prototype, or placeholder UI. Implement the application architecture, local data, state management, navigation, downloads, settings, external links, lesson progress, search, and all other features described below.
+
+**Core product:** a learning and reference platform for Termux/Linux fundamentals, cybersecurity awareness, networking concepts, and ethical security testing in explicitly authorized environments. It is not an app for attacking third-party systems.
+
+## 2. Visual identity — preserve the supplied Dark Terminal look
+
+Keep the distinctive visual style from the references:
+
+- Almost-black background, deep green-black surfaces, neon/lime-green primary accents, and restrained cyan details for security icons.
+- Glowing green outlines, soft outer glow, circuit-board traces, matrix/code rain used sparingly in hero areas, and subtle radial light behind important artwork.
+- Glassmorphism cards: translucent dark surfaces, thin luminous borders, rounded corners, controlled inner highlights, and modest blur where performance allows.
+- Cyberpunk / terminal aesthetic, strong condensed display typography for the brand, readable sans-serif body typography, clear hierarchy, and high contrast.
+- Reuse a consistent hooded cyber mascot/brand emblem as a visual mark. Do not let decorative artwork obscure text or controls.
+- Keep the status bar and system navigation areas compatible with the dark theme. Respect Android edge-to-edge layout and display cutouts.
+- Use restrained animations: glow pulse, card press feedback, carousel movement, and loading transitions. Avoid constant heavy animation, excessive particles, or battery-draining effects.
+- Maintain the same bottom navigation treatment across primary pages: **Home, Tutorials, central Dark Terminal emblem/action, Downloads, About**. The central emblem must have a real action (open the Tools hub or the agreed primary Tools screen), not be decorative.
+- Main pages must be portrait-first and adapt gracefully to different Android screen sizes, font scaling, and tablets. Do not hardcode screenshot dimensions.
+
+Create a reusable design system with tokens for colors, typography, spacing, corner radii, elevation/glow, icons, and motion. Build reusable components such as `NeonTopBar`, `NeonCard`, `GlowButton`, `CategoryChip`, `ToolTile`, `TutorialListItem`, `StatTile`, `BottomNavigation`, `SectionHeader`, `EmptyState`, `ErrorState`, and `LoadingState`.
+
+## 3. Screens and exact page requirements
+
+### A. Home / Dashboard
+
+Reproduce the first reference screen's hierarchy:
+
+1. Top app bar: menu button, Dark Terminal logo/name and tagline **Learn • Code • Hack • Secure**, search action, and theme toggle.
+2. Hero panel: “Welcome to Dark Terminal”, a concise description of learning Termux, Linux, and cybersecurity, a short ethical-use statement, and a prominent **Get Started** CTA.
+3. Hero feature checklist: Learn Cyber Security, Explore Powerful Tools, Master Linux Commands, Hack Ethically & Securely.
+4. Compact statistics row (tools, tutorials, community, security/resources). Values must be calculated from actual available content or real backend data. Never invent live members, views, messages, or “100% secure” claims. Hide unavailable metrics or label seeded content honestly.
+5. Featured Tutorials carousel with image/icon, title, description, duration, difficulty, real view count only if tracked, and a working **View All** action.
+6. Popular Tools grid/row with Metasploit, Nmap, Wireshark, Aircrack-ng, Hashcat and a working **View All** action.
+7. Shortcut cards: Cyber Security Resources, Linux Commands Handbook, Download Section, Join Our Community. Each opens its actual destination page.
+8. Bottom safety banner: **Stay Secure! Learn Ethical Hacking with Dark Terminal.**
+9. Persistent bottom navigation.
+
+Every CTA and card must navigate to the intended screen. The search and theme icons must work.
+
+### B. Tutorials list
+
+- Page title and back navigation where appropriate.
+- Filter chips: **All, Linux, Security, Networking**. Filters must change the displayed list, not just their appearance.
+- Search/filter results, scrollable list, tutorial thumbnails/icons, title, short description, difficulty, duration, and a chevron/action.
+- Include loading, empty, and error states.
+- Tapping a row opens its Tutorial Details screen.
+
+### C. Powerful Tools hub
+
+- Category chips: **All, Scanning, Exploitation, Wireless** (use accurate categories; do not imply every tool can run on every Android device).
+- Responsive tool grid with at least the tools represented in the references: Metasploit Framework, Nmap, Wireshark, Aircrack-ng, Hashcat, Burp Suite, SQLMap, Nikto, Dirb, Hydra, John the Ripper, Gobuster.
+- Each tile opens a dedicated Tool Details view with: purpose, safe/authorized use, supported platform, prerequisites, installation/documentation links, limitations on Android, and the next valid action.
+- The information panel should update when a tool is selected, as in the reference. The **Open Tool** action must do something truthful: open the tool detail/install guide, official documentation, or an installed supported companion app. Never display a fake “tool launched” success message.
+- Do not bundle third-party tool binaries or claim Android compatibility without verifying the platform and license. Clearly distinguish “learn about”, “open documentation”, “install in supported environment”, and “run in a lab”.
+
+### D. Tutorial Details and Lesson Player
+
+Tutorial Details page:
+- Hero image/card, title, synopsis, duration, difficulty, and tracked lesson views/progress where available.
+- “What You’ll Learn” checklist with measurable learning outcomes.
+- **Start Tutorial** button that opens the actual first lesson.
+- Related tutorials list and working **View All** action.
+
+Lesson Player / Reader:
+- Structured lesson content with headings, explanations, code examples where safe, diagrams/images when available, and a table of contents for long lessons.
+- Previous/Next lesson controls, mark-complete action, bookmark, notes, progress indicator, and resume-from-last-position.
+- Add short knowledge checks/quizzes with explanations and score tracking.
+- Support Android Text-to-Speech for read-aloud where available. Request microphone permission only when the user explicitly starts an optional speaking/voice activity; explain why before requesting it.
+- Store progress locally and keep it after app restarts. Sync only when a real backend is configured and the user opts in.
+
+### E. Cyber Security learning hub
+
+- Large shield/lock hero art, title **Cyber Security**, a concise “Protect Yourself in the Digital World” introduction, and learning path cards.
+- Sections: Security Basics, Network Security, Web Application Security, Penetration Testing, Digital Forensics.
+- Each section opens real learning content, not an empty detail screen.
+- Include defensive security tips, password hygiene, multi-factor authentication, phishing awareness, safe browsing, patching, backups, and privacy fundamentals.
+- Add a visible safety note: all practical testing must be performed on systems owned by the learner or where explicit written permission exists.
+
+### F. Downloads
+
+- Header with download illustration, **Your Downloads**, and a short explanation.
+- Filters: **All, Tools, Scripts, Resources**.
+- Download list rows show real filename, file type, actual file size where known, date/status, progress, and a relevant action icon.
+- Implement genuine downloads using Android DownloadManager or a robust WorkManager/HTTP implementation. Show progress, pause/resume where supported, retry, success/failure, and cancellation.
+- Use only configured, trusted HTTPS URLs. Validate URLs, MIME types, file size, and filenames. Where available, show publisher/source and SHA-256 checksum; do not execute downloaded files automatically.
+- **Open** uses Android content URIs / FileProvider and an appropriate viewer or app. **Share** uses Android Sharesheet. **Delete** deletes the selected downloaded item with confirmation. **Clear All** deletes only this app's managed downloads and requires confirmation. **Open Folder** opens the app's accessible downloads location through a supported document/folder intent; if Android blocks direct folder access, explain the limitation instead of pretending it opened.
+- Respect scoped storage. Do not request broad “manage all files” permission unless a narrowly justified, user-visible feature truly requires it. Prefer app-specific storage and Storage Access Framework.
+- Never show sample filenames or fake “Downloaded Today” entries as if real. Seed a catalog of available downloadable resources separately from the user's actual download history.
+
+### G. Community
+
+- Community hero graphic and title **Join Our Community** with “Connect, Learn and Grow Together”.
+- Cards for Telegram, Discord, YouTube, and Facebook.
+- Store destinations in a central configuration file. Only enable a card when a valid, real URL has been provided. If no destination is configured, show “Not configured yet” or hide the card; never invent a community URL.
+- Open links using Android Custom Tabs or the system browser and handle missing apps gracefully.
+- **Join Now** opens the configured official community landing page or a selection screen.
+- Community statistics must come from a real API/backend. Hide them if not configured; do not fabricate member/message/activity counts.
+
+### H. About
+
+- Brand banner and **About This App** section.
+- Show actual app version/build from Gradle/BuildConfig, developer name only if configured, website and support email only if real values are supplied.
+- Website opens a browser; email opens an email intent with the address populated.
+- Add Privacy Policy, Terms of Use, Licenses / Open Source Notices, and app permissions explanation. Do not invent legal URLs or contact details.
+- Include the **Stay Secure!** banner.
+
+### I. Search
+
+- Search tutorials, tools, lessons, and security resources from one search field.
+- Debounce input, show categorized results, support clear action and no-results state.
+- Tapping a result opens its correct destination. Search must work on locally stored content even offline.
+
+### J. Menu and Settings
+
+- Hamburger menu opens a real navigation drawer or sheet containing Home, Tutorials, Tools, Cyber Security, Downloads, Community, About, Settings, and Help.
+- Settings: theme (dark default; optional system/light mode), app language if translations exist, notification preferences, offline/cache controls, privacy/permissions, clear learning history with confirmation, and app information.
+- Persist settings with DataStore. Use notifications only for a clearly described opt-in feature.
+
+## 4. Functional behavior — no dead controls
+
+- Every visible button, icon, card, filter, carousel arrow, tab, row action, menu item, and bottom-navigation item must have a defined result.
+- Use a centralized navigation graph with correct back-stack behavior, deep-link handling where appropriate, and preservation of scroll/progress state when switching tabs.
+- Add click feedback, disabled states, loading states, success/error feedback, and confirmation dialogs for destructive operations.
+- Prevent rapid duplicate submissions and duplicate downloads.
+- No fake API responses, static “success” toasts for unimplemented work, inert buttons, dummy downloads, or placeholder destinations in the final build.
+- If a feature requires credentials, a backend, a real URL, or an Android capability that is not configured, present a useful setup state and explain exactly what is missing. Do not pretend the feature is operational.
+- Use proper content descriptions, touch targets, contrast, scalable text, and TalkBack-friendly semantics.
+
+## 5. Cybersecurity and ethical-use boundaries
+
+This application is an educational and defensive learning product. Implement the following safeguards as product requirements:
+
+- No unauthorized access, credential theft, stealth, persistence, exfiltration, evasion, malware, destructive actions, or attacks against public/third-party targets.
+- Practical exercises must use localhost, deliberately vulnerable training apps, CTF environments, or explicitly authorized systems. Add a scope/authorization confirmation before any practical lab workflow.
+- Do not provide one-tap attack workflows, target discovery against arbitrary public IPs, automated exploitation, password cracking against third-party data, or Wi-Fi intrusion flows.
+- For dual-use tools, provide overview, defensive context, lab-only setup guidance, safe examples, official documentation, and compatibility warnings. Avoid shipping offensive payload collections or automated attack scripts.
+- Never execute terminal commands silently. If a safe, supported Termux integration is implemented, show the exact command and destination, explain its effect, require explicit user confirmation, and use a strict allowlist for non-destructive educational commands. Default to documentation/guide mode when safe execution cannot be guaranteed.
+- Do not request root access. Do not claim privileged functions work on non-rooted devices. Clearly label any feature requiring root, external hardware, USB permissions, special drivers, or unsupported kernels as unavailable/experimental unless tested.
+- Include a report issue / responsible disclosure contact only if a real contact endpoint is configured.
+
+## 6. Technical implementation requirements
+
+Preferred stack (unless the existing project already has a stable, working stack that should be preserved):
+
+- Native Android, Kotlin, Jetpack Compose, Material 3 foundations customized to the Dark Terminal design system.
+- Single-activity architecture, Navigation Compose, MVVM, Kotlin Coroutines and Flow.
+- Room for tutorials, lesson metadata, bookmarks, notes, quiz results, and download records.
+- DataStore for settings and preferences.
+- WorkManager for reliable background download tasks where appropriate; Android DownloadManager is also acceptable if implemented with correct status handling.
+- Retrofit/OkHttp only for real configured backend/API requests, with HTTPS, timeouts, error handling, and no hard-coded secrets.
+- Hilt or another consistent dependency injection approach if project complexity justifies it.
+- Use Firebase only when project configuration and credentials are supplied. The app must still run locally without Firebase. Do not fabricate backend behavior.
+- Use Gradle Version Catalogs and the Gradle Wrapper. Pin compatible dependency versions and make the project reproducible.
+
+Architecture:
+- Separate presentation, domain, and data layers.
+- Keep UI composables stateless where practical; expose state through ViewModels and `StateFlow`.
+- Use repositories for tutorials, tools, downloads, community configuration, and settings.
+- Seed a useful, original set of starter lessons and tool descriptions in local assets/database so core learning screens work offline on first launch.
+- Model content cleanly (Tutorial, Lesson, Category, Tool, Resource, DownloadRecord, Bookmark, Note, Quiz, QuizAttempt, AppSettings).
+- Add database migrations and safe defaults.
+- Provide one central configuration source for website, support email, community URLs, API base URL, and downloadable resource catalog. Missing configuration must not produce fake links.
+
+Performance and reliability:
+- Use lazy lists/grids, image loading with caching, optimized/vector assets, and lightweight effects.
+- Avoid blocking the main thread. Handle network loss, airplane mode, timeouts, empty responses, malformed data, and interrupted downloads.
+- Offline-first behavior for tutorials, saved lessons, bookmarks, notes, and quiz results. Clearly mark features that need internet.
+- No crashes on back press, device rotation, process recreation, or opening a missing external app.
+
+## 7. Permissions and privacy
+
+Request permissions only at the moment a feature needs them and explain the benefit first.
+
+- Internet: for configured content/community links/downloads.
+- Notifications: only if opt-in download or learning notifications are implemented and required by the Android version.
+- Microphone: only for a user-started speaking/voice activity; never at first launch.
+- Storage/media: prefer scoped storage, app-specific files, and Android's Storage Access Framework. Request no broad file access by default.
+- Camera/location/contacts/SMS/call logs/accessibility/root permissions: do not request unless a clearly justified, approved feature requires them; none are needed for the baseline feature set.
+
+Provide a privacy page that states what data stays on device, what is transmitted, and which external services are used. Never collect sensitive data unnecessarily. Do not include ad SDKs or analytics by default. If analytics are later added, make them opt-in/consent-based and document them.
+
+## 8. Content and asset requirements
+
+- Use the supplied screenshots and UI board as design references. Preserve the key composition, spacing rhythm, neon borders, icon treatment, typography hierarchy, and bottom navigation.
+- Create or use original, properly licensed artwork/icons. Do not hotlink random images. Include local fallback assets and meaningful content descriptions.
+- Do not use the screenshot's example numbers as live facts. Populate realistic, original starter content and label it accurately.
+- Provide substantive starter tutorials for Termux Basics, Linux Commands Handbook, Cyber Security Fundamentals, Ethical Hacking Guide, Network Scanning with Nmap (lab-only), and Wireshark Analysis (defensive packet analysis). Each tutorial should contain a genuine outline and readable lesson content, not just a title and one-line placeholder.
+- Tool descriptions must explain what the tool does, where it runs, what permissions/prerequisites it needs, and its limitations on Android.
+
+## 9. QA, testing, and acceptance criteria
+
+Write and run tests for:
+- ViewModel state and repository operations.
+- Tutorial category filters and search results.
+- Lesson progress, bookmarks, notes, and quiz scoring.
+- Download state transitions, failure/retry/cancel, and deletion.
+- Settings persistence and theme changes.
+- Navigation destinations and back-stack behavior.
+- Community/website/email actions when configuration exists, plus graceful behavior when it does not.
+
+Manual acceptance checklist:
+1. App launches to Home without a login requirement.
+2. All eight primary pages (Home, Tutorials, Tools, Tutorial Details/Player, Cyber Security, Downloads, Community, About) are reachable.
+3. Every tab, button, filter, card, and row action performs its stated function.
+4. Tutorial lessons contain real content, and completion/bookmark/note/quiz data survives app restart.
+5. Search returns relevant local results and opens the correct screen.
+6. Downloads transfer real files from configured HTTPS sources, display truthful status, and can be opened/shared/deleted.
+7. External community links open only when configured and valid.
+8. Settings persist after restart.
+9. No fake counts, fake URLs, fake download records, or fake tool execution.
+10. The app remains usable offline for locally stored learning content.
+11. Visual layout matches the reference style on small and large Android devices and remains accessible with larger fonts.
+12. No dangerous or unauthorized security-testing workflow is exposed.
+
+## 10. Build and delivery instructions
+
+- First inspect the existing repository. Preserve working code and report any incompatible legacy setup before replacing it.
+- Then create an implementation plan and a screen/component map, but continue through implementation; do not stop at the plan.
+- Build the complete app, run unit/UI tests, run lint/static checks, and fix all compile errors and critical warnings.
+- Ensure the Gradle Wrapper is included and the project builds reproducibly.
+- The primary debug build command must be:
+
+```bash
+./gradlew assembleDebug
+```
+
+- The expected APK location is typically:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+- Also provide a README with prerequisites, setup steps, configuration keys/URLs that the project owner must fill in, test instructions, known Android/device limitations, and the APK build command.
+- Do not claim a successful build unless the command actually completed successfully. If the environment cannot build an APK, provide the exact error and the steps needed to build it in Android Studio or a compatible environment.
+- Provide a concise completion report listing implemented screens, real working functionality, external configuration still required, tests run, build result, and APK path.
+
+## 11. Final product quality bar
+
+The finished result must feel like the supplied **Dark Terminal** app—not a generic Android template. Keep the black/neon-green cyberpunk identity consistent on every page, make the information architecture simple, ensure readable text, and make every advertised feature honest and functional. Prioritize a reliable, usable learning app over flashy but nonfunctional effects.
+
+**Final instruction:** Build the actual application. Do not return only a design, screenshots, wireframes, a checklist, or pseudocode. Deliver the working Android project, test results, README, and debug APK when the build environment permits.
